@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#05060f">
+<meta name="description" content="OVERCLOCK SURVIVOR — 네온 사이버펑크 뱀서라이크 웹게임">
+<title>OVERCLOCK SURVIVOR</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2305060f'/%3E%3Cpath d='M16 4l10 6v12l-10 6-10-6V10z' fill='none' stroke='%2333e6ff' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23ff3d9a'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+  <canvas id="game" width="1280" height="720" aria-label="OVERCLOCK SURVIVOR 게임 화면"></canvas>
+
+  <div id="hud" class="hidden">
+    <div class="topbar">
+      <div class="chip lv"><span>LV</span><b id="hudLv">1</b></div>
+      <div class="hpwrap"><div class="hpfill" id="hudHp"></div><span class="hptext" id="hudHpText">100 / 100</span></div>
+      <div class="chip timer" id="hudTime">00:00</div>
+      <div class="chip kills"><span class="skull">☠</span><b id="hudKills">0</b></div>
+      <button class="iconbtn" id="btnMute" aria-label="음소거"><svg viewBox="0 0 20 20"><path class="fill" d="M3.5 7.5h3L10.5 4v12L6.5 12.5h-3z"/><path class="stroke wave" d="M13 7.2c1.2 1.5 1.2 4.1 0 5.6"/><path class="stroke slash" d="M13 7l4 6"/></svg></button>
+      <button class="iconbtn" id="btnPause" aria-label="일시정지"><svg viewBox="0 0 20 20"><rect class="fill" x="5" y="4" width="3.2" height="12" rx="1"/><rect class="fill" x="11.8" y="4" width="3.2" height="12" rx="1"/></svg></button>
+    </div>
+
+    <div class="bossbar hidden" id="bossbar">
+      <div class="bossname" id="bossName">GUARDIAN</div>
+      <div class="bosshp"><i id="bossFill"></i></div>
+    </div>
+
+    <div class="weaponlist" id="hudWeapons"></div>
+
+    <div class="bottombar">
+      <div class="xpwrap"><div class="xpfill" id="hudXp"></div></div>
+      <div class="xptext" id="hudXpText">LV 1 · 0 / 6</div>
+    </div>
+
+    <div class="dashbtn" id="dashBtn" aria-label="대시">
+      <div class="dashring" id="dashRing"></div>
+      <div class="dashcore"><b>DASH</b><span id="dashState">READY</span></div>
+    </div>
+
+    <div class="stick" id="stick"><div class="stickknob" id="stickKnob"></div></div>
+
+    <div class="banner" id="banner"></div>
+  </div>
+
+  <div id="overlay" class="overlay show"></div>
+</div>
+
+<noscript><div style="color:#9ef;font-family:monospace;padding:24px">이 게임은 JavaScript가 필요합니다.</div></noscript>
+
+<script src="js/data.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/input.js"></script>
+<script src="js/render.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
